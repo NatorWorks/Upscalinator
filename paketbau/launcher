@@ -1,0 +1,14 @@
+#!/bin/sh
+# Startet Upscalinator mit seiner eigenen, mitgelieferten Laufzeit.
+D=/opt/upscalinator
+unset PYTHONHOME PYTHONPATH QT_PLUGIN_PATH QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+# eigene Hilfsbibliotheken nur als Reserve: Systemversionen haben Vorrang
+sys=$(ldconfig -p 2>/dev/null || /sbin/ldconfig -p 2>/dev/null)
+L=
+for f in "$D"/lib/*.so.*; do
+  case "$sys" in *"$(basename "$f") "*) ;; *) L=1;; esac
+done
+[ -n "$L" ] && export LD_LIBRARY_PATH="$D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+cd "$PWD" 2>/dev/null || cd /
+PYTHONPATH="$D/app" exec "$D/python/bin/python3" -s -P -m upscalinator "$@"

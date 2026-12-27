@@ -1,0 +1,7 @@
+Upscalinator – Änderungen
+
+Version 1.0 (27.12.2026)
+- Erste Veröffentlichung.
+- Gegenüber den Testfassungen 1.0.0 bis 1.0.3: Die Gesichtserkennung hält Hunde,
+  Katzen und andere Tiere nur noch selten für Menschen. Eine zweite KI prüft
+  jedes gefundene Gesicht nach.

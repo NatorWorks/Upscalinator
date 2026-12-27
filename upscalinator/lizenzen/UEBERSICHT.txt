@@ -1,0 +1,53 @@
+Upscalinator - Lizenzuebersicht
+===============================
+
+Programm und eigene KI-Modelle (rauschen, schaerfe, autopilot)
+    (c) 2026 Sascha Pape, GPL-3.0-or-later  ->  GPL-3.txt
+
+Fremde KI-Modelle sind eigenstaendige Datendateien. Sie stehen NICHT unter der
+GPL des Programms, sondern unter ihrer jeweiligen eigenen Lizenz:
+
+  detail, foto, kunst, schnell   Real-ESRGAN, BSD-3-Clause
+      https://github.com/xinntao/Real-ESRGAN
+      geaendert: ins ncnn-Format umgewandelt; foto und schnell sind Mischungen
+      aus je zwei Originalnetzen
+  gesicht                        GFPGAN v1.4, Apache-2.0 mit Drittanteilen
+      https://github.com/TencentARC/GFPGAN
+      geaendert: ins ncnn-Format umgewandelt, Rechenweg umgestellt
+      ACHTUNG: Laut Lizenzdatei enthaelt GFPGAN Anteile aus StyleGAN2
+      (NVIDIA Source Code License, nur nicht-kommerziell: Forschung und
+      Bewertung) und DFDNet (CC BY-NC-SA 4.0, nicht-kommerziell). Wer das
+      Programm gewerblich nutzen oder weitergeben will, sollte gesicht.bin und
+      gesicht.param loeschen. Alles andere funktioniert dann weiter.
+  finder, pruefer                RetinaFace / facexlib, MIT
+      https://github.com/biubug6/Pytorch_Retinaface
+      https://github.com/xinntao/facexlib
+  loeschen                       MI-GAN, MIT (Code und Gewichte)
+      https://github.com/Picsart-AI-Research/MI-GAN
+  motiv                          U-2-Net (u2netp), Apache-2.0
+      https://github.com/xuebinqin/U-2-Net
+
+Mitgelieferte Bibliotheken und ihr Quellcode
+  Qt 6.12.1, PySide6 6.12.1      LGPL-3.0  https://download.qt.io/official_releases/
+  libheif 1.23.7                 LGPL-3.0  https://github.com/strukturag/libheif/tree/v1.23.7
+  libde265 1.1.3                 LGPL-3.0  https://github.com/strukturag/libde265/tree/v1.1.3
+  x265 4.3                       GPL-2.0+  https://github.com/Multicorewareinc/x265/tree/4.3
+  LibRaw (ueber rawpy 0.28.0)    LGPL-2.1  https://github.com/letmaik/rawpy
+  OpenCV 5 (opencv-python 5.1.0.95), Apache-2.0; enthaelt FFmpeg (LGPL-2.1)
+                                           https://github.com/opencv/opencv-python
+  ncnn 1.0.20261020              BSD-3     https://github.com/Tencent/ncnn
+  Python 3.12.11                 PSF       https://github.com/astral-sh/python-build-standalone
+      enthaelt u. a. OpenSSL (Apache-2.0), SQLite (gemeinfrei), zlib, bzip2, xz
+  NumPy, Pillow, tifffile, imagecodecs     BSD / MIT-CMU, je PyPI-Projektseite
+  XCB-Hilfsbibliotheken, libxkbcommon      MIT/X11, Ubuntu 22.04
+                                           http://archive.ubuntu.com/ubuntu/pool/main/
+Alle Bibliotheken sind unveraendert; Qt und die uebrigen LGPL-Teile liegen als
+austauschbare .so-Dateien unter /opt/upscalinator. Die genauen Versionen stehen
+in paketbau/requirements.txt und paketbau/xcb-pakete.txt des Quellcodes.
+Weitere Lizenztexte: /opt/upscalinator/python/lib/python3.12/site-packages/
+(Ordner *.dist-info/licenses, cv2/LICENSE-3RD-PARTY.txt, imagecodecs/licenses)
+
+Trainingsbilder der eigenen Modelle
+  Freie Hintergrundbilder aus den Paketquellen von Ubuntu (vor allem CC0,
+  CC-BY und CC-BY-SA). Die Bilder selbst sind nicht enthalten. Verwendet wurden
+  alle Pakete, die training/README nennt; Urheber stehen in deren copyright-Datei.

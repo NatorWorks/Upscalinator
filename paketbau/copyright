@@ -1,0 +1,40 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Upscalinator
+Upstream-Contact: Sascha Pape
+
+Files: *
+Copyright: 2026 Sascha Pape
+License: GPL-3.0-or-later
+ On Debian systems the full text is in /usr/share/common-licenses/GPL-3; otherwise see https://www.gnu.org/licenses/gpl-3.0.html
+
+Files: opt/upscalinator/app/upscalinator/models/rauschen.* opt/upscalinator/app/upscalinator/models/schaerfe.* opt/upscalinator/app/upscalinator/models/autopilot.npz
+Copyright: 2026 Sascha Pape
+License: GPL-3.0-or-later
+Comment: Eigene Netze, trainiert mit kuenstlich verschlechterten Ausschnitten frei lizenzierter Hintergrundbilder aus den Ubuntu-Paketquellen.
+
+Files: opt/upscalinator/app/upscalinator/models/detail.* opt/upscalinator/app/upscalinator/models/foto.* opt/upscalinator/app/upscalinator/models/kunst.* opt/upscalinator/app/upscalinator/models/schnell.*
+Copyright: 2021 Xintao Wang
+License: BSD-3-Clause
+Comment: Real-ESRGAN, https://github.com/xinntao/Real-ESRGAN (umgewandelt; "foto" und "schnell" sind Mischungen zweier Originalnetze)
+
+Files: opt/upscalinator/app/upscalinator/models/gesicht.*
+Copyright: 2021 THL A29 Limited, a Tencent company
+License: Apache-2.0 and NVIDIA-Source-Code-License-NC and CC-BY-NC-SA-4.0
+Comment: GFPGAN v1.4 (umgewandelt). Drittanteile laut Lizenzdatei nur nicht-kommerziell.
+
+Files: opt/upscalinator/app/upscalinator/models/finder.* opt/upscalinator/app/upscalinator/models/pruefer.*
+Copyright: 2019 biubug6; 2020 Xintao Wang (facexlib)
+License: MIT
+
+Files: opt/upscalinator/app/upscalinator/models/loeschen.*
+Copyright: 2023 Picsart AI Research (MI-GAN)
+License: MIT
+
+Files: opt/upscalinator/app/upscalinator/models/motiv.*
+Copyright: 2020 Xuebin Qin (U-2-Net)
+License: Apache-2.0
+
+Files: opt/upscalinator/python/* opt/upscalinator/lib/*
+Copyright: siehe UEBERSICHT.txt
+License: verschiedene freie Lizenzen
+Comment: Alle Lizenztexte und Quellcode-Adressen: /usr/share/doc/upscalinator/lizenzen/ (Einstieg: UEBERSICHT.txt)

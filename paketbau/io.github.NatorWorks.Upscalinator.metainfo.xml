@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.NatorWorks.Upscalinator</id>
+  <name>Upscalinator</name>
+  <summary>Upscale, denoise, sharpen and restore photos with local AI</summary>
+  <summary xml:lang="de">Fotos mit lokaler KI vergrößern, entrauschen, schärfen und restaurieren</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later AND BSD-3-Clause AND MIT AND Apache-2.0 AND LicenseRef-proprietary=https://github.com/TencentARC/GFPGAN/blob/master/LICENSE</project_license>
+  <developer id="io.github.NatorWorks"><name>Sascha Pape</name></developer>
+  <description>
+    <p>Upscalinator improves photos and artwork entirely on your own computer, accelerated by Intel, AMD and NVIDIA graphics cards.</p>
+    <p xml:lang="de">Upscalinator verbessert Fotos und Grafiken vollständig auf dem eigenen Rechner, beschleunigt durch Grafikkarten von Intel, AMD und NVIDIA.</p>
+    <ul>
+      <li>Upscaling up to 8× and 32,000 pixels</li>
+      <li xml:lang="de">Hochskalieren bis 8× und 32.000 Pixel</li>
+      <li>Denoise, blur removal and face recovery</li>
+      <li xml:lang="de">Entrauschen, Unschärfe entfernen, Gesichter wiederherstellen</li>
+      <li>Object removal, light, colour and HDR</li>
+      <li xml:lang="de">Objekte entfernen, Licht, Farbe und HDR</li>
+      <li>Batch processing and camera RAW</li>
+      <li xml:lang="de">Stapelverarbeitung und Kamera-RAW</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">upscalinator.desktop</launchable>
+  <icon type="stock">upscalinator</icon>
+  <categories><category>Graphics</category><category>Photography</category></categories>
+  <url type="homepage">https://github.com/NatorWorks/Upscalinator</url>
+  <url type="bugtracker">https://github.com/NatorWorks/Upscalinator/issues</url>
+  <url type="donation">https://www.paypal.me/saschapape</url>
+  <content_rating type="oars-1.1"/>
+  <provides><binary>upscalinator</binary></provides>
+  <releases><release version="1.0" date="2026-12-27"/></releases>
+</component>

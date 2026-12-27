@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Upscalinator
+GenericName=AI Image Enhancer
+GenericName[de]=KI-Bildverbesserung
+Comment=Upscale, denoise, sharpen and restore photos with local AI – a project by Sascha Pape
+Comment[de]=Fotos mit lokaler KI vergrößern, entrauschen, schärfen und restaurieren – Projekt von Sascha Pape
+Exec=upscalinator %F
+Icon=upscalinator
+Terminal=false
+Categories=Graphics;Photography;RasterGraphics;2DGraphics;
+Keywords=upscale;denoise;sharpen;enhance;photo;AI;HDR;
+Keywords[de]=vergrößern;hochskalieren;entrauschen;schärfen;Foto;KI;Bild;HDR;Gesicht;
+MimeType=image/jpeg;image/png;image/tiff;image/webp;image/avif;image/heic;image/heif;image/bmp;image/jxl;image/x-adobe-dng;image/x-canon-cr2;image/x-canon-cr3;image/x-nikon-nef;image/x-sony-arw;image/x-fuji-raf;image/x-olympus-orf;image/x-panasonic-rw2;image/x-pentax-pef;
+StartupNotify=true
+StartupWMClass=upscalinator
