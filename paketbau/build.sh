@@ -30,7 +30,9 @@ if [ "$1" = configure ]; then
   command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -qtf /usr/share/icons/hicolor || true
 fi
 E2
-sed 's/"\$1" = configure/"$1" = remove/' deb/DEBIAN/postinst > deb/DEBIAN/postrm; chmod 755 deb/DEBIAN/post*
+sed 's/"\$1" = configure/"$1" = remove/' deb/DEBIAN/postinst > deb/DEBIAN/postrm
+sed -i "1r $G/paketbau/schreibtisch.sh" deb/DEBIAN/postinst deb/DEBIAN/postrm  # Symbol auf dem Schreibtisch
+chmod 755 deb/DEBIAN/post*
 (cd deb && find . -type f ! -path './DEBIAN/*' -printf '%P\0' | xargs -0 md5sum > DEBIAN/md5sums)
 dpkg-deb --root-owner-group -Zxz -z6 -b deb $OUT/upscalinator_${V}_amd64.deb
 mkdir -p rpm/SPECS
@@ -81,5 +83,6 @@ update-desktop-database -q %{_datadir}/applications >/dev/null 2>&1 || :
 * Sun Dec 27 2026 Sascha Pape - $V-1
 - Erste Veroeffentlichung
 E2
+sed -i -e "/^%post$/r $G/paketbau/schreibtisch.sh" -e "/^%postun$/r $G/paketbau/schreibtisch.sh" rpm/SPECS/u.spec
 rpmbuild --define "_topdir $W/rpm" --target x86_64 -bb rpm/SPECS/u.spec > rpm/log 2>&1 || { tail -20 rpm/log; exit 1; }
 cp rpm/RPMS/x86_64/*.rpm $OUT/; ls -la $OUT

@@ -51,7 +51,7 @@ QToolButton::menu-indicator { image: none; }
 QComboBox, QSpinBox, QDoubleSpinBox { background: #15181d; border: 1px solid #39404c; border-radius: 5px; padding: 4px 7px; min-height: 20px; }
 QComboBox QAbstractItemView, QMenu { background: #23272f; border: 1px solid #39404c; selection-background-color: #4a3520; }
 QMenu::item { padding: 6px 24px 6px 14px; } QMenu::item:selected { background: #4a3520; }
-QMenuBar { background: #171a1f; } QMenuBar::item { padding: 5px 10px; } QMenuBar::item:selected { background: #2d323c; }
+QMenuBar { background: #171a1f; } QWidget#appname, QWidget#appname QLabel { background: transparent; font-weight: 600; } QMenuBar::item { padding: 5px 10px; } QMenuBar::item:selected { background: #2d323c; }
 QSlider { min-height: 20px; background: transparent; }
 QSlider::groove:horizontal { height: 4px; background: #3a414d; border-radius: 2px; }
 QSlider::handle:horizontal { width: 14px; height: 14px; margin: -5px 0; border-radius: 7px; background: #dfe3ea; }
@@ -314,6 +314,17 @@ class Main(QMainWindow):
 
     def menus(self):
         m = self.menuBar()
+        # Symbol und Name links neben dem Menü
+        w = QWidget(m)
+        w.setObjectName("appname")
+        row = QHBoxLayout(w)
+        row.setContentsMargins(8, 0, 8, 0)
+        row.setSpacing(7)
+        logo = QLabel()
+        logo.setPixmap(QIcon(os.path.join(HERE, "assets", "upscalinator.svg")).pixmap(QSize(20, 20), self.devicePixelRatioF()))
+        row.addWidget(logo)
+        row.addWidget(QLabel(APP))
+        m.setCornerWidget(w, Qt.TopLeftCorner)
 
         def act(menu, text, slot, key=None, check=None):
             a = QAction(text, self)
@@ -1497,7 +1508,7 @@ def run(argv):
     app.setWindowIcon(QIcon(os.path.join(a, "upscalinator.svg")))
     clean_cache()
     w = Main(cfg)
-    w.show()
+    w.showMaximized()
     files = [p for p in argv[1:] if not p.startswith("-")]
     if files:
         w.add(files)

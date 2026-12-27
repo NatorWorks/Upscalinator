@@ -1,5 +1,10 @@
 Upscalinator – Änderungen
 
+Version 1.0.1 (27.12.2026)
+- Oben links im Fenster stehen jetzt das Programmsymbol und der Name.
+- Das Fenster startet jetzt maximiert.
+- Bei der Installation entsteht eine Verknüpfung auf dem Schreibtisch.
+
 Version 1.0 (27.12.2026)
 - Erste Veröffentlichung.
 - Gegenüber den Testfassungen 1.0.0 bis 1.0.3: Die Gesichtserkennung hält Hunde,

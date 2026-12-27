@@ -29,5 +29,5 @@
   <url type="donation">https://www.paypal.me/saschapape</url>
   <content_rating type="oars-1.1"/>
   <provides><binary>upscalinator</binary></provides>
-  <releases><release version="1.0" date="2026-12-27"/></releases>
+  <releases><release version="1.0.1" date="2026-12-27"/><release version="1.0" date="2026-12-27"/></releases>
 </component>

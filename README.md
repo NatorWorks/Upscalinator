@@ -29,8 +29,8 @@ Pakete unter [Releases](https://github.com/NatorWorks/Upscalinator/releases) her
 
 | System | Befehl |
 |---|---|
-| Linux Mint, Ubuntu, Debian | `sudo apt install ./upscalinator_1.0_amd64.deb` |
-| Fedora | `sudo dnf install ./upscalinator-1.0-1.x86_64.rpm` |
+| Linux Mint, Ubuntu, Debian | `sudo apt install ./upscalinator_1.0.1_amd64.deb` |
+| Fedora | `sudo dnf install ./upscalinator-1.0.1-1.x86_64.rpm` |
 
 Gebaut für 64-Bit-PCs (x86-64) ab Ubuntu 22.04, Mint 21, Debian 12 und Fedora 38. Python, Bibliotheken und KI-Modelle sind enthalten.
 Entfernen: `sudo apt remove upscalinator` bzw. `sudo dnf remove upscalinator`.
