@@ -23,6 +23,13 @@ class ImageError(RuntimeError):
     pass
 
 
+def imread(path, flags):
+    """cv2.imread, das unter Windows auch Umlaute im Pfad vertraegt"""
+    if sys.platform != "win32": return cv2.imread(path, flags)
+    a = np.fromfile(path, np.uint8)
+    return cv2.imdecode(a, flags) if a.size else None
+
+
 def is_raw(p):
     return os.path.splitext(p)[1].lower().lstrip(".") in RAW
 
@@ -141,7 +148,7 @@ def _load_std(path, info):
         prof = im.info.get("icc_profile")
         deep = im.format == "PNG" and _png_depth(path) == 16
         if deep:
-            a = cv2.imread(path, cv2.IMREAD_UNCHANGED | cv2.IMREAD_IGNORE_ORIENTATION)
+            a = imread(path, cv2.IMREAD_UNCHANGED | cv2.IMREAD_IGNORE_ORIENTATION)
             if a is None:
                 raise ImageError("PNG beschädigt")
             if a.ndim == 3:
@@ -426,7 +433,7 @@ def save(path, rows, w, h, ex, exif=None, alpha=None, hdr=False, cancel=None):
                 im.save(tmp, "JPEG", subsampling=0 if q >= 90 else 2, dpi=(dpi, dpi), optimize=max(w, h) < 12000, **kw)
             else:
                 im.save(tmp, "WEBP", method=4, lossless=q >= 100, **kw)
-        with open(tmp, "rb") as f:
+        with open(tmp, "rb+") as f:  # Windows verlangt dafuer Schreibrecht
             os.fsync(f.fileno())
         os.replace(tmp, path)
     finally:

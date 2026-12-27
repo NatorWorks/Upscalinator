@@ -1,6 +1,6 @@
 <p align="center"><img src="upscalinator/assets/upscalinator.svg" width="96" alt=""></p>
 <h1 align="center">Upscalinator</h1>
-<p align="center">KI-Bildverbesserung für Linux – vergrößern, entrauschen, schärfen, restaurieren.<br>Alles läuft lokal, kein Bild verlässt den Rechner.</p>
+<p align="center">KI-Bildverbesserung für Linux und Windows – vergrößern, entrauschen, schärfen, restaurieren.<br>Alles läuft lokal, kein Bild verlässt den Rechner.</p>
 
 ![Upscalinator](bilder/01-hochskalieren.jpg)
 
@@ -29,8 +29,11 @@ Pakete unter [Releases](https://github.com/NatorWorks/Upscalinator/releases) her
 
 | System | Befehl |
 |---|---|
+| Windows 10 und 11 (64 Bit) | `Upscalinator-1.0.1-Setup.exe` starten |
 | Linux Mint, Ubuntu, Debian | `sudo apt install ./upscalinator_1.0.1_amd64.deb` |
 | Fedora | `sudo dnf install ./upscalinator-1.0.1-1.x86_64.rpm` |
+
+Meldet sich Windows mit „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Das Setup ist nicht signiert.
 
 Gebaut für 64-Bit-PCs (x86-64) ab Ubuntu 22.04, Mint 21, Debian 12 und Fedora 38. Python, Bibliotheken und KI-Modelle sind enthalten.
 Entfernen: `sudo apt remove upscalinator` bzw. `sudo dnf remove upscalinator`.
@@ -68,4 +71,4 @@ Ein Projekt von Sascha Pape. [Kaffee spendieren ☕](https://www.paypal.me/sasch
 
 ![English interface](bilder/08-english.jpg)
 
-Upscalinator upscales, denoises, sharpens and restores photos entirely on your own Linux PC, using Vulkan on Intel, AMD and NVIDIA graphics cards or the CPU. The interface is available in German and English. Packages are under Releases. Code and own models: GPL-3.0-or-later. The bundled face model GFPGAN contains parts licensed for non-commercial use only; delete `gesicht.*` for commercial use.
+Upscalinator upscales, denoises, sharpens and restores photos entirely on your own Linux or Windows PC, using Vulkan on Intel, AMD and NVIDIA graphics cards or the CPU. The interface is available in German and English. Packages are under Releases. Code and own models: GPL-3.0-or-later. The bundled face model GFPGAN contains parts licensed for non-commercial use only; delete `gesicht.*` for commercial use.

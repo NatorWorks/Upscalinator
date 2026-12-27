@@ -4,6 +4,7 @@ Version 1.0.1 (27.12.2026)
 - Oben links im Fenster stehen jetzt das Programmsymbol und der Name.
 - Das Fenster startet jetzt maximiert.
 - Bei der Installation entsteht eine Verknüpfung auf dem Schreibtisch.
+- Neu: Setup für Windows 10 und 11 (64 Bit).
 
 Version 1.0 (27.12.2026)
 - Erste Veröffentlichung.

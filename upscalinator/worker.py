@@ -160,7 +160,10 @@ def crash_log():
         f.write(f"Upscalinator {__version__}, KI-Prozess {os.getpid()}\n")
         f.flush()
         faulthandler.enable(f)
-        ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)  # kein Systemdialog fuer den ersetzbaren Hilfsprozess
+        if sys.platform == "win32":
+            ctypes.windll.kernel32.SetErrorMode(3)
+        else:
+            ctypes.CDLL(None).prctl(4, 0, 0, 0, 0)  # kein Systemdialog fuer den ersetzbaren Hilfsprozess
         return f
     except Exception:
         return None
@@ -171,7 +174,13 @@ def main(conn, cancel, device, tile, cpu_only=()):
     signal.signal(signal.SIGINT, signal.SIG_IGN)
     log = crash_log()  # noqa: F841 - Datei muss offen bleiben
     try:  # Oberflaeche hat Vorrang
-        os.nice(5)
+        if sys.platform == "win32":
+            import ctypes
+            k = ctypes.windll.kernel32
+            k.GetCurrentProcess.restype = ctypes.c_void_p
+            k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)  # niedriger als normal
+        else:
+            os.nice(5)
     except OSError:
         pass
     try:

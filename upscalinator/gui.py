@@ -22,7 +22,7 @@ from .settings import DEFAULTS, EXPORT, clean, clean_export, target_size
 PROJECT = "https://github.com/NatorWorks/Upscalinator"
 DONATE = "https://www.paypal.me/saschapape"
 HERE = os.path.dirname(os.path.abspath(__file__))
-CFG = os.path.join(os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config"), "upscalinator")
+CFG = os.path.join((os.environ.get("APPDATA") if sys.platform == "win32" else os.environ.get("XDG_CONFIG_HOME")) or os.path.expanduser("~/.config"), "upscalinator")
 AI_KEYS = [k for k in DEFAULTS if k.startswith(("nr_", "sh_", "up_", "face_"))]
 COLOR = ("exposure", "contrast", "highlights", "shadows", "whites", "blacks", "temp", "tint", "saturation", "vibrance",
          "clarity", "gamma", "grain", "grain_size")
@@ -67,10 +67,10 @@ QScrollBar::handle { background: #3d4450; border-radius: 4px; min-height: 30px; 
 QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { background: none; border: none; width: 0; height: 0; }
 QToolTip { background: #2d323c; color: #e4e7ec; border: 1px solid #4a5260; padding: 4px; }
 QSplitter::handle { background: #0d0f12; }
-QCheckBox::indicator { width: 34px; height: 18px; image: url(%s/toggle-off.svg); }
-QCheckBox::indicator:checked { image: url(%s/toggle-on.svg); }
+QCheckBox::indicator { width: 34px; height: 18px; image: url("%s/toggle-off.svg"); }
+QCheckBox::indicator:checked { image: url("%s/toggle-on.svg"); }
 QCheckBox:disabled, QFrame#card QLabel:disabled { color: #636b78; }
-QCheckBox::indicator:disabled { image: url(%s/toggle-disabled.svg); }
+QCheckBox::indicator:disabled { image: url("%s/toggle-disabled.svg"); }
 """
 
 
@@ -1288,7 +1288,7 @@ class Main(QMainWindow):
         try:
             if it is not self.cur or it is None:
                 return
-            a = np.load(r["file"], mmap_mode="r")
+            a = np.load(r["file"], mmap_mode=None if sys.platform == "win32" else "r")  # Windows loescht keine zugeordnete Datei
         finally:
             try:
                 os.unlink(r["file"])  # Zuordnung bleibt gueltig, Datei verschwindet beim Schliessen
@@ -1504,7 +1504,7 @@ def run(argv):
         app.installTranslator(t)
     app.setStyle("Fusion")
     a = os.path.join(HERE, "assets")
-    app.setStyleSheet(QSS.replace("%s", a))
+    app.setStyleSheet(QSS.replace("%s", a.replace("\\", "/")))
     app.setWindowIcon(QIcon(os.path.join(a, "upscalinator.svg")))
     clean_cache()
     w = Main(cfg)

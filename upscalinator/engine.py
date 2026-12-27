@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 MODELS = os.environ.get("UPSCALINATOR_MODELS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
-THREADS = max(1, len(os.sched_getaffinity(0)))
+THREADS = max(1, len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1)
 
 
 class Cancelled(Exception):

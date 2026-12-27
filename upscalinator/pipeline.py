@@ -1,6 +1,7 @@
 """Verarbeitungskette: Laden -> Retusche -> Zuschnitt -> Entrauschen -> Schaerfen -> Hochskalieren -> Gesichter -> Farbe -> Export"""
 import os
 import shutil
+import sys
 import tempfile
 
 import cv2
@@ -14,9 +15,21 @@ NR_GAIN = {"normal": 1.0, "strong": 1.35, "extreme": 1.8}
 
 
 def cache_dir():
-    d = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"), "upscalinator")
+    d = os.path.join((os.environ.get("LOCALAPPDATA") if sys.platform == "win32" else os.environ.get("XDG_CACHE_HOME")) or os.path.expanduser("~/.cache"), "upscalinator")
     os.makedirs(d, exist_ok=True)
     return d
+
+
+def free_ram():
+    if sys.platform == "win32":
+        import ctypes
+        m = (ctypes.c_ulonglong * 8)()
+        m[0] = 64  # MEMORYSTATUSEX, ullAvailPhys an Stelle 2
+        return int(m[2]) if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) else 2 << 30
+    try:
+        return os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+    except (ValueError, OSError):
+        return 2 << 30
 
 
 class Scratch:
@@ -27,10 +40,7 @@ class Scratch:
 
     def new(self, h, w):
         n = h * w * 6
-        try:
-            free = os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
-        except (ValueError, OSError):
-            free = 2 << 30
+        free = free_ram()
         if n < min(1 << 30, free // 4):
             return np.empty((h, w, 3), np.uint16)
         if self.dir is None:
