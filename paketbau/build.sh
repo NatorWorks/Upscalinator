@@ -32,13 +32,13 @@ fi
 E2
 sed 's/"\$1" = configure/"$1" = remove/' deb/DEBIAN/postinst > deb/DEBIAN/postrm; chmod 755 deb/DEBIAN/post*
 (cd deb && find . -type f ! -path './DEBIAN/*' -printf '%P\0' | xargs -0 md5sum > DEBIAN/md5sums)
-dpkg-deb --root-owner-group -Zxz -z3 -b deb $OUT/upscalinator_${V}_amd64.deb
+dpkg-deb --root-owner-group -Zxz -z6 -b deb $OUT/upscalinator_${V}_amd64.deb
 mkdir -p rpm/SPECS
 cat > rpm/SPECS/u.spec <<E2
 %global __os_install_post %{nil}
 %global debug_package %{nil}
 %global _build_id_links none
-%global _binary_payload w10.zstdio
+%global _binary_payload w6.xzdio
 Name: upscalinator
 Version: $V
 Release: 1

@@ -13,7 +13,7 @@ n=N();sd=torch.load('../weights/detection_Resnet50_Final.pth',map_location='cpu'
 os.makedirs('out/pruefer',exist_ok=True);x=torch.rand(1,3,256,256)*255-110
 with torch.no_grad():ts=torch.jit.trace(n,x,check_trace=False);ts.save('out/pruefer/pruefer.pt')
 r=subprocess.run(['venv/bin/pnnx','out/pruefer/pruefer.pt','inputshape=[1,3,256,256]','inputshape2=[1,3,160,160]','fp16=0'],capture_output=True,text=True);P='out/pruefer/pruefer.ncnn'
-print(pack(P+'.param',P+'.bin','../models/pruefer.bin','fp16'));shutil.copy(P+'.param','../models/pruefer.param')
+print(pack(P+'.param',P+'.bin','../models/pruefer.bin','q8all'));shutil.copy(P+'.param','../models/pruefer.param')
 q=ncnn.Net();q.load_param('../models/pruefer.param');q.load_model('../models/pruefer.bin')
 for S in(256,160):
     x=torch.nn.functional.interpolate(torch.rand(1,3,9,9),size=(S,S),mode='bicubic')*255-110

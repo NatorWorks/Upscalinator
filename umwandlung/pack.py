@@ -31,7 +31,7 @@ def pack(param,bin_,out,mode='q8'):
             i,v=a.split('=',1);k[int(i)]=v
         g=lambda i,z=0:int(float(k.get(i,z)))
         T=t[0]
-        if T in('Convolution','ConvolutionDepthWise','Deconvolution','DeconvolutionDepthWise'): tagged(g(6),g(1)==3); g(5) and raw(g(0))
+        if T in('Convolution','ConvolutionDepthWise','Deconvolution','DeconvolutionDepthWise'): tagged(g(6),g(1)==3 or mode=='q8all'); g(5) and raw(g(0))
         elif T=='InnerProduct': tagged(g(2)); g(1) and raw(g(0))
         elif T=='PReLU': raw(g(0))
         elif T=='BatchNorm': raw(4*g(0))
