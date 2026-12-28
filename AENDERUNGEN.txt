@@ -5,6 +5,7 @@ Version 1.0.1 (27.12.2026)
 - Das Fenster startet jetzt maximiert.
 - Bei der Installation entsteht eine Verknüpfung auf dem Schreibtisch.
 - Neu: Setup für Windows 10 und 11 (64 Bit).
+- Windows: Ein Absturz des Grafiktreibers beim Test zeigt keine Fehlermeldung mehr.
 
 Version 1.0 (27.12.2026)
 - Erste Veröffentlichung.
